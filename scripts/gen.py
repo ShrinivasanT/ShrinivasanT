@@ -16,8 +16,8 @@ FACES = {
 FAMILY = {"disp": ("Fr", 600), "serif": ("Fr", 400), "mono": ("JB", 400)}
 
 THEMES = {
-    "light": dict(bg="#FBF7F0", ink="#1C1A17", muted="#5E574D", line="#E6DFD3", accent="#D9481C", soft="#F3EBDD"),
-    "dark": dict(bg="#171512", ink="#F2EDE4", muted="#ABA396", line="#2E2A24", accent="#FF7A4D", soft="#221F1A"),
+    "light": dict(bg="#0C0B0A", ink="#F2EDE4", muted="#A39B8E", line="#2A2621", accent="#FF6A3D", soft="#171512"),
+    "dark": dict(bg="#0C0B0A", ink="#F2EDE4", muted="#A39B8E", line="#2A2621", accent="#FF6A3D", soft="#171512"),
 }
 
 
@@ -134,6 +134,10 @@ def motif(kind, t):
                 else:
                     cells.append(f'<rect x="{x}" y="{y}" width="30" height="30" rx="4" fill="{l}"/>')
         return "".join(cells) + f'<rect class="sweep" x="268" y="58" width="150" height="3" rx="1.5" fill="{a}"/>'
+    if kind == "chat":
+        return f"""<g transform="translate(16 0)"><g class="pop q0"><rect x="290" y="58" width="116" height="30" rx="15" fill="{l}"/><rect x="304" y="70" width="70" height="6" rx="3" fill="{m}"/></g>
+<g class="pop q1"><rect x="262" y="100" width="26" height="32" rx="4" fill="none" stroke="{m}" stroke-width="2"/><rect x="296" y="100" width="26" height="32" rx="4" fill="none" stroke="{a}" stroke-width="2"/><rect x="330" y="100" width="26" height="32" rx="4" fill="none" stroke="{l}" stroke-width="2"/><path d="M337 112 h12 v10 h-12 Z M339 112 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="{m}" stroke-width="1.5"/></g>
+<g class="pop q2"><rect x="262" y="146" width="132" height="44" rx="14" fill="{a}"/><rect x="276" y="158" width="88" height="6" rx="3" fill="{t['bg']}" opacity=".85"/><rect x="276" y="172" width="54" height="6" rx="3" fill="{t['bg']}" opacity=".85"/></g></g>"""
     return ""
 
 
@@ -184,7 +188,7 @@ def card(title, blurb, stack, kind, t, tag=None):
 CARDS = {
     "drone": ("Drone Security Analyst Agent", "Watches drone footage all night and flags loiterers and late-night visitors.", "LangGraph · Llama 4 · pgvector · React", "radar", None),
     "groundtruth": ("GroundTruth AI", "A research buddy that reads arXiv so you don’t have to, and cites every single claim.", "LangGraph · Milvus · Docling · FastAPI", "cite", None),
-    "automl": ("AutoML Pipeline Selector", "Drop in a CSV, pick a target, walk away with a trained model. Zero code.", "Streamlit · scikit-learn · pandas", "pipe", None),
+    "cerebrus": ("Cerebrus", "Ask your company’s docs anything in Telegram. It only answers from files you’re allowed to open.", "LangGraph · pgvector · LiteLLM · Docker", "chat", "live"),
     "opm": ("Ocean Pollutant Monitor", "Looks at satellite shots of the sea and finds the plastic floating in it.", "U-Net · scikit-learn · Sentinel-2", "scan", None),
 }
 
