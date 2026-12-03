@@ -1,0 +1,39 @@
+name: Build profile SVGs
+
+on:
+  push:
+    branches: [main]
+    paths: [scripts/gen.py, .github/workflows/build-svgs.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install font tools
+        run: pip install fonttools brotli
+
+      - name: Fetch fonts
+        run: |
+          mkdir -p /tmp/fonts && cd /tmp/fonts
+          npm pack @fontsource/fraunces@5 @fontsource/jetbrains-mono@5
+          for f in *.tgz; do tar xzf "$f" --one-top-level; done
+
+      - name: Generate SVGs
+        run: FONTS_DIR=/tmp/fonts python scripts/gen.py assets
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || (git commit -m "Rebuild profile SVGs" && git push)
